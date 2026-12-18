@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanal Telefon</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111322;color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:18px}
+.phone{width:min(390px,100%);height:min(820px,94vh);min-height:620px;border:8px solid #252638;border-radius:42px;overflow:hidden;position:relative;background:linear-gradient(145deg,#172c55,#55417c 58%,#c46b82);box-shadow:0 25px 70px #0009}
+.status{height:40px;padding:12px 22px 0;display:flex;justify-content:space-between;font-size:13px;font-weight:bold}
+.home{height:calc(100% - 40px);padding:18px 20px 20px;display:flex;flex-direction:column}
+.clock{text-align:center;margin:35px 0 20px}.time{font-size:64px;font-weight:300;letter-spacing:-3px}.date{font-size:14px}
+.search{background:#ffffff25;border:1px solid #ffffff35;border-radius:18px;padding:12px 15px;margin-bottom:24px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;margin-top:auto;margin-bottom:22px}
+.app{border:0;background:none;color:white;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;cursor:pointer}
+.icon{width:54px;height:54px;border-radius:17px;background:#ffffff30;border:1px solid #ffffff50;display:grid;place-items:center;font-size:26px;backdrop-filter:blur(10px)}
+.dock{display:flex;justify-content:space-around;background:#ffffff28;border:1px solid #ffffff45;border-radius:23px;padding:10px}
+.dock .icon{width:48px;height:48px}.indicator{height:4px;width:105px;background:white;border-radius:5px;margin:16px auto 0}
+.panel{position:absolute;inset:0;background:linear-gradient(155deg,#171c35,#29294f);padding:45px 20px 25px;display:none;flex-direction:column;overflow:auto}
+.panel.active{display:flex}.back{align-self:flex-start;border:0;background:#ffffff20;color:white;padding:10px 14px;border-radius:12px}
+h2{font-size:28px;margin:25px 0 5px}.muted{opacity:.7;font-size:13px;margin:0 0 18px}
+.card{background:#ffffff13;border:1px solid #ffffff22;border-radius:16px;padding:15px;margin:7px 0}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff35;background:#ffffff12;color:white;font:inherit}
+button.action{border:0;background:#6879ee;color:white;border-radius:12px;padding:12px 15px;margin-top:10px;cursor:pointer}
+.messages{display:flex;flex-direction:column;gap:8px}.bubble{background:#ffffff20;padding:11px 14px;border-radius:15px;max-width:85%}.mine{align-self:flex-end;background:#6879ee}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{height:105px;border-radius:15px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,#e9a2a2,#6e72c9)}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calc button{padding:15px 0;border:0;border-radius:12px;background:#ffffff20;color:white;font-size:19px}
+#calcDisplay{font-size:26px;text-align:right;margin:15px 0}
+</style>
+</head>
+<body>
+<div class="phone">
+ <div class="status"><span id="smallTime">12:00</span><span>●●●　Wi‑Fi　▰</span></div>
+ <main class="home" id="home">
+  <div class="clock"><div class="time" id="time">12:00</div><div class="date" id="date"></div></div>
+  <div class="search">⌕　Ara</div>
+  <div class="apps">
+   <button class="app" onclick="openApp('phone')"><span class="icon">📞</span>Telefon</button>
+   <button class="app" onclick="openApp('messages')"><span class="icon">💬</span>Mesajlar</button>
+   <button class="app" onclick="openApp('gallery')"><span class="icon">🌄</span>Galeri</button>
+   <button class="app" onclick="openApp('calculator')"><span class="icon">🧮</span>Hesap Mak.</button>
+   <button class="app" onclick="openApp('notes')"><span class="icon">📝</span>Notlar</button>
+   <button class="app" onclick="openApp('settings')"><span class="icon">⚙️</span>Ayarlar</button>
+   <button class="app" onclick="openApp('music')"><span class="icon">🎵</span>Müzik</button>
+   <button class="app" onclick="openApp('about')"><span class="icon">ℹ️</span>Hakkında</button>
+  </div>
+  <div class="dock">
+   <button class="app" onclick="openApp('phone')"><span class="icon">📞</span></button>
+   <button class="app" onclick="openApp('messages')"><span class="icon">💬</span></button>
+   <button class="app" onclick="openApp('gallery')"><span class="icon">🖼️</span></button>
+   <button class="app" onclick="openApp('settings')"><span class="icon">⚙️</span></button>
+  </div><div class="indicator"></div>
+ </main>
+ <section class="panel" id="phone"><button class="back" onclick="goHome()">‹ Ana ekran</button><h2>Telefon</h2><p class="muted">Sanal arama ekranı</p><div class="card">☎️<br><small>Bu simülasyon gerçek arama yapmaz.</small></div><input id="number" placeholder="Numara gir"><button class="action" onclick="alert('Bu sanal telefonda gerçek arama yapılamaz.')">Ara</button></section>
+ <section class="panel" id="messages"><button class="back" onclick="goHome()">‹ Ana ekran</button><h2>Mesajlar</h2><p class="muted">Örnek sohbet</p><div class="messages" id="chat"><div class="bubble">Merhaba! Sanal telefonuna hoş geldin. 👋</div><div class="bubble mine">Teşekkürler!</div></div><div style="margin-top:auto;display:flex;gap:7px"><input id="msg" placeholder="Mesaj yaz..." style="min-width:0"><button class="action" style="margin:0" onclick="sendMessage()">Gönder</button></div></section>
+ <section class="panel" id="gallery"><button class="back" onclick="goHome()">‹ Ana ekran</button><h2>Galeri</h2><p class="muted">Örnek görseller</p><div class="gallery"><div class="tile">🌅</div><div class="tile">🌊</div><div class="tile">🌇</div><div class="tile">🌲</div></div></section>
+ <section class="panel" id="calculator"><button class="back" onclick="goHome()">‹ Ana ekran</button><h2>Hesap Makinesi</h2><input id="calcDisplay" value="0" readonly><div class="calc" id="keys"></div></section>
+ <section class="panel" id="notes"><button class="back" onclick="goHome()">‹ Ana ekran</button><h2>Notlar</h2><p class="muted">Notların bu tarayıcıda saklanır.</p><textarea id="note" rows="8" placeholder="Notunu yaz..."></textarea><button class="action" onclick="localStorage.setItem('phone-note',document.getElementById('note').value);alert('Not kaydedildi!')">Kaydet</button></section>
+ <section class="panel" id="settings"><button class="back" onclick="goHome()">‹ Ana ekran</button><h2>Ayarlar</h2><div class="card">Wi‑Fi　● Açık</div><div class="card">Bluetooth　○ Kapalı</div><div class="card">Uçak modu　○ Kapalı</div><div class="card">Duvar kâğıdı <button class="action" onclick="document.querySelector('.phone').style.background='linear-gradient(145deg,#075b65,#392f68,#a34e76)'">Rengi değiştir</button></div></section>
+ <section class="panel" id="music"><button class="back" onclick="goHome()">‹ Ana ekran</button><h2>Müzik</h2><div class="card" style="text-align:center;font-size:45px">🎧<p style="font-size:16px">Müzik arşivin</p><small>Henüz şarkı eklenmedi.</small></div></section>
+ <section class="panel" id="about"><button class="back" onclick="goHome()">‹ Ana ekran</button><h2>Sanal Telefon</h2><p class="muted">Sürüm 1.0</p><div class="card">Tarayıcıda çalışan eğlenceli bir telefon simülasyonu. Gerçek arama veya SMS göndermez.</div></section>
+</div>
+<script>
+function tick(){let d=new Date(),t=d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});document.getElementById('time').textContent=t;document.getElementById('smallTime').textContent=t;document.getElementById('date').textContent=d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});}
+tick();setInterval(tick,10000);
+function openApp(id){document.getElementById('home').style.display='none';document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function goHome(){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById('home').style.display='flex';}
+function sendMessage(){let i=document.getElementById('msg');if(!i.value.trim())return;let b=document.createElement('div');b.className='bubble mine';b.textContent=i.value;document.getElementById('chat').appendChild(b);i.value='';}
+let expr='';const display=document.getElementById('calcDisplay');const keys=['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'];keys.forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{if(k==='C'){expr='';display.value='0'}else if(k==='='){try{let safe=expr.replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-');if(!/^[0-9+*/.() -]+$/.test(safe))throw 0;expr=String(Function('"use strict";return ('+safe+')')());display.value=expr}catch(e){display.value='Hata';expr=''}}else{expr+=k;display.value=expr}};document.getElementById('keys').appendChild(b)});
+document.getElementById('note').value=localStorage.getItem('phone-note')||'';
+</script>
+</body></html>
